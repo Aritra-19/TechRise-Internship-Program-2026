@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6 Challenge — Dynamic Todo List</title>
+<style>
+  :root {
+    --navy: #14163a;
+    --navy-deep: #0d0f2b;
+    --gold: #f2b134;
+    --blue: #5b6ee8;
+    --text: #e7e8f5;
+    --text-dim: #9497c2;
+    --card: #1b1e4a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 90% -10%, var(--gold) 0%, transparent 22%),
+                radial-gradient(circle at -5% 105%, var(--blue) 0%, transparent 22%),
+                var(--navy-deep);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(242,177,52,0.4);
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .sub {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin: 0 0 28px;
+  }
+
+  .composer {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  #todo-input {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid #33366e;
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  #todo-input::placeholder { color: var(--text-dim); }
+
+  #todo-input:focus { border-color: var(--gold); }
+
+  #add-btn {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border: none;
+    border-radius: 10px;
+    padding: 0 22px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.1s ease;
+  }
+
+  #add-btn:hover { filter: brightness(1.08); }
+  #add-btn:active { transform: scale(0.97); }
+
+  .shake {
+    animation: shake 0.3s ease;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  #todo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid #2b2e60;
+    border-radius: 10px;
+    padding: 12px 14px;
+    animation: pop 0.18s ease;
+  }
+
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .todo-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--blue);
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    padding: 0;
+  }
+
+  .todo-item.done .todo-check {
+    background: var(--blue);
+  }
+
+  .todo-text {
+    flex: 1;
+    font-size: 15px;
+    word-break: break-word;
+  }
+
+  .todo-item.done .todo-text {
+    text-decoration: line-through;
+    color: var(--text-dim);
+  }
+
+  .delete-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .delete-btn:hover {
+    color: #ff6b6b;
+    background: rgba(255,107,107,0.1);
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 14px;
+    padding: 30px 10px;
+    border: 1px dashed #33366e;
+    border-radius: 10px;
+  }
+
+  .footer-note {
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <span class="eyebrow">Day 6 · Mini Challenge</span>
+    <h1>Todo List</h1>
+    <p class="sub">Add a task, check it off, or delete it. Built with createElement, appendChild, and event delegation.</p>
+
+    <div class="composer">
+      <input type="text" id="todo-input" placeholder="What you have to do?" autocomplete="off">
+      <button id="add-btn">Add</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+    <p class="footer-note">Delegated to #todo-list — new items get delete/check behavior for free.</p>
+  </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const input = document.querySelector("#todo-input");
+    const addBtn = document.querySelector("#add-btn");
+    const list = document.querySelector("#todo-list");
+
+    function addTodo() {
+      const text = input.value.trim();
+
+      if (text === "") {
+        input.classList.add("shake");
+        input.focus();
+        setTimeout(() => input.classList.remove("shake"), 300);
+        return;
+      }
+
+      const item = document.createElement("li");
+      item.classList.add("todo-item");
+
+      const check = document.createElement("button");
+      check.classList.add("todo-check");
+      check.setAttribute("aria-label", "Mark complete");
+
+      const span = document.createElement("span");
+      span.classList.add("todo-text");
+      span.textContent = text;
+
+      const del = document.createElement("button");
+      del.classList.add("delete-btn");
+      del.textContent = "✕";
+      del.setAttribute("aria-label", "Delete todo");
+
+      item.append(check, span, del);
+      list.appendChild(item);
+
+      input.value = "";
+      input.focus();
+    }
+
+    addBtn.addEventListener("click", addTodo);
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") addTodo();
+    });
+
+    // Event delegation: one listener handles delete AND check-off,
+    // including items created after this listener was attached.
+    list.addEventListener("click", (event) => {
+      const deleteBtn = event.target.closest(".delete-btn");
+      if (deleteBtn) {
+        deleteBtn.closest(".todo-item").remove();
+        return;
+      }
+
+      const checkBtn = event.target.closest(".todo-check");
+      if (checkBtn) {
+        checkBtn.closest(".todo-item").classList.toggle("done");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

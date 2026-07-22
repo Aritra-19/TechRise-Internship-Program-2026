@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/style.css">
+    <title>Profile</title>
+  </head>
+  <body>
+    <div class="card" id="profile-card">
+      <header>
+        <h1 id="name">Aritra Bag</h1>
+        <p class="role">Summer Intern &middot; 2026</p>
+      </header>
+
+      <div>
+        <img class="profile" src="assets/Aritra.jpg" alt="Profile image" />
+      </div>
+
+      <section class="bio">
+        <h2>About Me</h2>
+        <p>
+          Motivated B.Tech Computer Science student with strong Java and MERN
+          stack development skills. Passionate about AI-driven applications,
+          real-time systems, and scalable software solutions. Interested in
+          Semiconductor-related software, Cloud technologies, and AI/ML-based
+          system integration. Interested in learning, growing, and contributing to
+          impactful projects.
+        </p>
+      </section>
+
+      <section class="goal">
+        <h2>Skills I want to gain this Internship</h2>
+        <!-- Rendered dynamically by script.js from a JS array (Day 3 challenge) -->
+        <ul class="skills" id="skills-list"></ul>
+      </section>
+
+      <section class="name-editor">
+        <h2>Try it out</h2>
+        <label for="name-input">Update the heading above live</label>
+        <input
+          type="text"
+          id="name-input"
+          placeholder="Type a new name..."
+        />
+      </section>
+
+      <section class="favorite">
+        <button id="favorite-btn" type="button">&#9825; Favorite this Profile</button>
+      </section>
+
+      <section class="feedback">
+        <h2>Feedback Form</h2>
+        <form class="feedback-form" id="feedback-form">
+          <label for="feedback-input">Share a thought, tip, or note for me</label>
+          <input
+            type="text"
+            id="feedback-input"
+            name="feedback"
+            placeholder="Type your feedback here"
+            required
+          />
+          <button type="submit">Submit Feedback</button>
+        </form>
+      </section>
+
+      <footer class="page-footer">
+        <p>
+          <span id="footer-name">Made with &hearts; by Aritra Bag</span> &middot;
+          14-07-2026
+        </p>
+      </footer>
+    </div>
+
+    <script src="assets/script.js"></script>
+  </body>
+</html>
